@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能投顾系统</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="eyebrow">AI MULTI-AGENT INVESTMENT ADVISOR</p><h1>智能投顾系统</h1><p class="header-subtitle">风险画像、组合构建、合规审查与回测验证</p></div>
+      <div class="header-right"><span class="data-pill" id="dataStatus">行情数据连接中</span><span class="status-chip"><i></i>策略已校验</span></div>
+    </header>
+
+    <section id="workbench" class="tab-panel active">
+      <div class="stepper" id="stepper"><div class="step active" data-step="1"><i>1</i>风险画像</div><div class="line"></div><div class="step" data-step="2"><i>2</i>策略生成</div><div class="line"></div><div class="step" data-step="3"><i>3</i>合规报告</div><div class="line"></div><div class="step" data-step="4"><i>4</i>模拟回测</div></div>
+      <div class="workspace-grid">
+        <section class="profile-panel">
+          <div class="panel-title"><div><p class="eyebrow">01 / SUITABILITY</p><h2>客户画像</h2></div><span class="tag">可编辑</span></div>
+          <form id="profileForm">
+          <div class="client-card"><div class="client-avatar" id="clientInitial">林</div><div><strong id="clientName">林女士</strong><p id="clientMeta">45岁 · 国企中层经理</p></div><span class="risk-badge" id="riskBadge">R3 稳健型</span></div>
+          <div class="profile-fields">
+            <label>客户姓名<input id="clientNameInput" name="name" value="林女士" maxlength="16" /></label>
+            <label>年龄<input id="clientAge" name="age" type="number" min="18" max="100" value="45" /></label>
+            <label class="wide">职业<input id="clientJob" name="job" value="国企中层经理" maxlength="24" /></label>
+            <label>投资期限<select id="clientHorizon" name="horizon"><option>1 - 3年</option><option>3 - 5年</option><option selected>5年以上</option></select></label>
+            <label>投资经验<select id="clientExperience" name="experience"><option value="none">不足 1 年</option><option value="basic">1 - 3 年</option><option value="medium">3 - 5 年</option><option value="advanced" selected>5 年以上</option></select></label>
+            <label>最大可接受回撤<select id="clientLoss" name="loss"><option value="low">5%以内</option><option value="low-medium" selected>5% - 10%</option><option value="medium">10% - 20%</option><option value="medium-high">20% - 30%</option><option value="high">30% - 50%</option></select></label>
+          </div>
+          <label>主观风险倾向 <output id="scoreOutput">45</output></label>
+          <input id="riskScore" type="range" min="0" max="100" value="45" />
+          <div class="facts"><div><span>综合风险等级</span><b id="riskSummary">R3</b></div><div><span>投资期限</span><b id="horizonSummary">5年以上</b></div><div><span>预期回撤</span><b id="drawdown">5% - 10%</b></div><div><span>权益上限</span><b id="equity">75%</b></div></div>
+          <button type="submit" class="primary" id="assessBtn">生成自定义策略 <span>→</span></button>
+          <div class="source-note" id="profileHint">风险等级由主观倾向（35%）、最大可接受回撤（30%）、投资经验（20%）和投资期限（15%）综合计算。</div>
+          </form>
+        </section>
+
+        <section class="strategy-panel">
+          <div class="panel-title"><div><p class="eyebrow">02 / AGENT ORCHESTRATION</p><h2>策略构建</h2></div><select id="riskSelect" aria-label="选择风险策略"><option value="conservative">保守型</option><option value="steady" selected>稳健型</option><option value="balanced">平衡型</option><option value="growth">成长型</option><option value="aggressive">进取型</option></select></div>
+          <div class="agent-row"><div class="agent a1"><span>财</span><div><b>基本面 Agent</b><small>财务质量与估值</small></div><em id="f-finance">50%</em></div><div class="agent a2"><span>技</span><div><b>技术面 Agent</b><small>趋势与量价信号</small></div><em id="f-tech">10%</em></div><div class="agent a3"><span>业</span><div><b>行业 Agent</b><small>景气与产业周期</small></div><em id="f-industry">30%</em></div><div class="agent a4"><span>新</span><div><b>事件 Agent</b><small>资讯语义分析</small></div><em id="f-news">10%</em></div></div>
+          <section class="agent-dialogue" id="agentDialogue"><div class="dialogue-head"><div><span>AGENT DISCUSSION</span><h3>多 Agent 协商记录</h3></div><span class="consensus-state"><i></i>已达成共识</span></div><div id="dialogueMessages" class="dialogue-messages"></div><div id="dialogueDecision" class="dialogue-decision"></div></section>
+          <div class="stock-pool"><div><span class="eyebrow">STOCK POOL / PUBLIC MARKET API</span><h3 id="indexName">沪深300 成分股</h3><p id="poolCaption">研究报告因子挖掘 → 问财自然语言选股 → 15只候选标的</p></div><div class="pool-actions"><button class="refresh-quotes" id="refreshQuotes">刷新行情</button><small id="quoteStatus">等待刷新</small></div><div class="pool-count"><strong>15</strong><span>初筛标的</span></div></div>
+          <div class="portfolio-head"><h3>推荐配置</h3><div><a class="report-link" href="#complianceReportSection">查看合规报告</a><span class="generated"><i></i> 已生成</span></div></div>
+          <div class="holding-header"><span>综合评分</span><span>标的</span><span>配置理由</span><span>权重</span></div>
+          <div class="holding-list" id="holdingList"></div>
+        </section>
+      </div>
+      <section class="bottom-grid">
+        <section class="analysis-panel"><div class="panel-title"><div><p class="eyebrow">03 / EXPLAINABLE DECISION</p><h2>多维分析结论</h2></div><a class="tag blue consensus-link" href="#agentDialogue">查看 Agent 协商过程</a></div><div class="analysis-columns" id="analysisColumns"></div><div id="consensusSummary" class="consensus-summary"></div></section>
+      </section>
+      <section class="compliance-report" id="complianceReportSection"><div class="report-header"><div><p class="eyebrow">COMPLIANCE REPORT / 自动生成</p><h2>策略合规报告</h2><p>基于当前客户风险等级与组合配置的审查结论。</p></div><div class="report-actions"><button id="reviewBtn" class="text-btn">重新校验</button><span class="report-status"><i>✓</i> 审查通过</span></div></div><div id="complianceReport" class="report-body"></div><div class="report-disclaimer">本报告基于公开数据与预设合规规则自动生成，仅用于学术演示和策略研究，不构成投资建议、收益承诺或销售要约。</div></section>
+      <section class="backtest-panel"><div class="panel-title"><div><p class="eyebrow">05 / HISTORICAL BACKTEST</p><h2>策略回测验证</h2><p class="section-subtitle">回测区间：2025-04-09 至 2026-04-09 · 基准：沪深300</p></div><span class="tag">243 个交易日 · 原项目模拟</span></div><div class="backtest-content"><div class="chart-wrap"><div class="chart-head"><div class="chart-legend"><span><i class="portfolio-dot"></i>策略净值</span><span><i class="benchmark-dot"></i>沪深300</span></div><span>初始净值 = 1.00</span></div><svg id="performanceChart" viewBox="0 0 720 260" preserveAspectRatio="none" aria-label="策略与基准净值走势"></svg></div><div class="metric-grid" id="metricGrid"></div></div><div class="backtest-charts"><article><div class="mini-chart-head"><h3>区间回撤</h3><span>日频</span></div><svg id="drawdownChart" viewBox="0 0 360 150" preserveAspectRatio="none"></svg></article><article><div class="mini-chart-head"><h3>月度收益率</h3><span>正负收益分布</span></div><svg id="monthlyBars" viewBox="0 0 360 150" preserveAspectRatio="none"></svg></article><article><div class="mini-chart-head"><h3>风险收益拆解</h3><span>年化口径</span></div><div id="riskBars" class="risk-bars"></div></article></div><p class="disclaimer">回测结果来自原项目材料的教学/模拟数据，未随实时行情自动重算。历史或模拟结果不代表未来表现，不构成投资建议。</p></section>
+    </section>
+
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

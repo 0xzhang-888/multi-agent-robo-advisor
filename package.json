@@ -1,0 +1,27 @@
+{
+  "name": "multi-agent-robo-advisor",
+  "version": "1.0.0",
+  "description": "An explainable multi-agent robo-advisor prototype with suitability assessment, portfolio construction, compliance review and backtesting.",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xzhang-888/multi-agent-robo-advisor.git"
+  },
+  "homepage": "https://github.com/0xzhang-888/multi-agent-robo-advisor#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "keywords": [
+    "robo-advisor",
+    "multi-agent",
+    "fintech",
+    "portfolio",
+    "backtesting"
+  ]
+}

@@ -1,0 +1,17 @@
+# Dependencies and runtime output
+node_modules/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Local source materials are not part of the public demo
+extracted_project_*/
+*.zip
+*.pptx
+
+# Editor files
+.idea/
+.vscode/
+
